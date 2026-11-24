@@ -21,13 +21,8 @@ prime-factorization results proved earlier over $\mathbb Q$.
 
 \section{Decomposition Groups and Frobenius Automorphisms}
 
-Let $L:K$ be a finite Galois extension of number fields with rings of integers $\mathcal O_L$, $\mathcal O_K$. Write
-\[
-G=\operatorname{Gal}(L/K).
-\]
-
-Let $P \lhd \mathcal O_K$ be a nonzero prime ideal and let $\mathfrak P\lhd \mathcal O_L$
-be a prime ideal lying above $P$, i.e.
+Let $L:K$ be a finite Galois extension of number fields with rings of integers $\mathcal O_L$, $\mathcal O_K$. Let $P \lhd \mathcal O_K$ be a nonzero prime ideal and let $\mathfrak P\lhd \mathcal O_L$
+be a prime ideal lying above $P \lhd \mathcal O_K$, i.e.
 \[
 \mathfrak P\cap \mathcal O_K=P.
 \]
@@ -49,20 +44,20 @@ is the residue degree, then
 \]
 
 \begin{definition}
-The {\bf decomposition group} of $\mathfrak P$ over $P$ is
+The {\bf decomposition group} of $\mathfrak P \lhd \mathcal O_L$ over $P \lhd \mathcal O_K$ is
 \[
-D(\mathfrak P/P):=\{\sigma\in G\mid \sigma(\mathfrak P)=\mathfrak P\}.
+D(\mathfrak P/P):=\{\sigma\in \mathrm{Gal}(L/K)\mid \sigma(\mathfrak P)=\mathfrak P\}.
 \]
-Equivalently, it is the stabilizer of $\mathfrak P$ under the natural action of $G$ on the
-prime ideals of $\mathcal O_L$ lying above $P$.
+Equivalently, it is the stabilizer of $\mathfrak P  \lhd \mathcal O_L$ under the natural action of $G$ on the
+prime ideals of $\mathcal O_L$ lying above $P \lhd \mathcal O_K$.
 \end{definition}
 
-Recall from Section \ref{sec-Galoisprime} that $G$ acts transitively on the prime ideals
-of $\mathcal O_L$ lying above $P$. Let
+Recall from Section \ref{sec-Galoisprime} that $\mathrm{Gal}(L/K)$ acts transitively on the prime ideals
+of $\mathcal O_L$ lying above $P \lhd \mathcal O_K$. Let
 \[
 \mathfrak P_1=\mathfrak P,\mathfrak P_2,\dots,\mathfrak P_g
 \]
-be the distinct primes above $P$. Then
+be the distinct primes above $P \lhd \mathcal O_K$. Then $P \mathcal O_L := \{p \alpha \mid p \in P, \alpha \in \mathcal O_L\} \lhd \mathcal O_L$, and (a generalization of) Equation \eqref{eq-galoisfactor} gives:
 \[
 P\mathcal O_L=\mathfrak P_1^e\cdots\mathfrak P_g^e,
 \qquad
@@ -70,7 +65,7 @@ N(\mathfrak P_i)=N(P)^f = q^f.
 \]
 Taking absolute norms gives
 \[
-N(P)^{[L:K]}=N(P)^{efg},
+N(P\mathcal O_L) = N(P)^{[L:K]}=N(P)^{efg},
 \]
 so
 \[
@@ -78,12 +73,10 @@ so
 \]
 By the orbit--stabilizer theorem,
 \[
-|D(\mathfrak P/P)|=\frac{|G|}{g}=\frac{[L:K]}{g}=ef.
+|D(\mathfrak P/P)|=\frac{|\mathrm{Gal}(L/K)|}{g}=\frac{[L:K]}{g}=ef.
 \]
 
-We now explain the three integers $e,f,g$ directly in terms of the Galois group. The number $g$ comes from the orbit of a prime, $e$ from its inertia group, and $f$ from the induced action on its residue field.
-
-Every $\sigma\in D(\mathfrak P/P)$ preserves $\mathfrak P$, so it induces an automorphism
+Every $\sigma\in D(\mathfrak P/P)$ preserves $\mathfrak P \lhd \mathcal O_L$, so it induces an automorphism
 of the residue field:
 \[
 \overline\sigma:k(\mathfrak P)\longrightarrow k(\mathfrak P),
@@ -102,13 +95,13 @@ The kernel
 I(\mathfrak P/P):=\ker\left(D(\mathfrak P/P)
 \longrightarrow \operatorname{Gal}(k(\mathfrak P)/k(P))\right)
 \]
-is called the {\bf inertia group} of $\mathfrak P$ over $P$.
+is called the {\bf inertia group} of $\mathfrak P  \lhd \mathcal O_L$ over $P \lhd \mathcal O_K$.
 \end{definition}
 
 We quote the following standard theorem on prime ideals in a finite Galois extension.
 
 \begin{theorem}\label{thm-efg}
-Let $L:K$ be a finite Galois extension and let $\mathfrak P$ lie above $P$. Let $e$, $f$, $g$ be as given above. Then the following sequence
+Let $L:K$ be a finite Galois extension and let $\mathfrak P \lhd \mathcal O_L$ lie above $P \lhd \mathcal O_K$. Let $e$, $f$, $g$ be as given above. Then the following sequence
 \[
 1\longrightarrow I(\mathfrak P/P)
 \longrightarrow D(\mathfrak P/P)
@@ -123,7 +116,7 @@ because $|D(\mathfrak P/P)|=ef$ and
 $|\operatorname{Gal}(k(\mathfrak P)/k(P))|=f$. 
 \end{theorem}
 
-The important case for us is when $P$ is unramified, i.e. $e=1$. Then
+The important case for us is when $P \lhd \mathcal O_K$ is unramified in $L$, i.e. $e=1$. Then
 $I(\mathfrak P/P)=\{id\}$ and therefore
 \[
 D(\mathfrak P/P)\cong \operatorname{Gal}(k(\mathfrak P)/k(P)).
@@ -137,8 +130,8 @@ x\longmapsto x^q,
 This motivates the following definition.
 
 \begin{definition}\label{def-Frob}
-Assume that $P$ is unramified in $L$. The {\bf Frobenius automorphism} of
-$\mathfrak P$ over $P$ is the unique element
+Assume that $P \lhd \mathcal O_K$ is unramified in $L$. The {\bf Frobenius automorphism} of
+$\mathfrak P \lhd \mathcal O_L$ over $P \lhd \mathcal O_K$ is the unique element
 \[
 \operatorname{Frob}_{\mathfrak P}\in D(\mathfrak P/P)
 \]
@@ -153,7 +146,7 @@ for every $\alpha\in\mathcal O_L$.
 This convention is sometimes called the {\bf arithmetic Frobenius} convention.
 
 \begin{proposition}\label{prop-FrobConjugate}
-Let $P$ be unramified in $L$ and let $\sigma\in G$. Then
+Let $P$ be unramified in $L$ and let $\sigma\in \mathrm{Gal}(L/K)$. Then
 \[
 \operatorname{Frob}_{\sigma(\mathfrak P)}
 =
@@ -185,7 +178,7 @@ Frobenius elements. If $L:K$ is abelian, conjugation does nothing, and the Frobe
 depends only on $P$.
 
 \begin{definition}
-Let $L:K$ be a finite abelian extension and let $P$ be unramified. The element
+Let $L:K$ be a finite abelian extension and let $P \lhd \mathcal O_K$ be unramified in $L$. The element
 \[
 \left(\frac{L/K}{P}\right):=\operatorname{Frob}_{P}
 \in\operatorname{Gal}(L/K)
@@ -198,9 +191,9 @@ Let $L:K$ be finite abelian and let $P$ be unramified. Then
 \[
 \operatorname{ord}\left(\frac{L/K}{P}\right)=f.
 \]
-In particular,
+In particular, 
 \[
-P \text{ splits completely in }L
+P \text{ splits completely in }L\ (\text{i.e. } f = 1)
 \quad\Longleftrightarrow\quad
 \left(\frac{L/K}{P}\right)=id.
 \]
@@ -230,12 +223,12 @@ where $d$ is squarefree, and let
 \]
 Let $p$ be an odd rational prime which is unramified in $L$. By Theorem \ref{thm-factorizationOfRationalPrimes}, 
 \begin{center}
-$(p)$ splits in $\mathcal O_L$ \quad $\Leftrightarrow$ \quad 
+$(p)$ splits completely in $\mathcal O_L$ \quad $\Leftrightarrow$ \quad 
 $x^2-d$ has a root modulo $p$ \quad $\Leftrightarrow$ \quad
 \(\left(\frac d p\right)=1.
 \)
 \end{center}
-Therefore
+(here $(\frac{a}{b}) \in \{\pm1\}$ is the {\bf Ledengre symbol}, which is defined precisely by the $\Leftrightarrow$ above). Therefore
 \[
 \boxed{\left(\frac{L/\mathbb Q}{p}\right)
 =
@@ -440,7 +433,11 @@ defined by
 The product is finite, and it is unambiguous because $\operatorname{Gal}(L/K)$ is abelian.
 Thus the Artin map packages all Frobenius elements into one homomorphism. 
 
-A main problem of class field theory is to (1) understand the domain $I_K(S)$ of $\Theta_{L/K}$ in terms of ideal class group $C_K$; and (2) describe the kernel of $\Theta_{L/K}$.
+A main problem of class field theory is to 
+\begin{enumerate}
+    \item[(1)] Relate the domain $I_K(S)$ with terms of ideal class group $C_K$;
+    \item[(2)] describe the kernel of $\Theta_{L/K}$.
+\end{enumerate}
 
 \begin{example}\label{eg-ArtinQi}
 Let
@@ -458,8 +455,11 @@ Then
 The only ramified rational prime is $2$, so $I_{\mathbb Q}(\{2\})$ is the free abelian group
 generated by the odd rational prime ideals $(p) \lhd K$. We have seen in Section \ref{sec-frobeg} that
 \[
-\operatorname{Frob}_p=
+\left(\frac{L/K}{p}\right)= 
 \begin{cases}
+1&\text{if} \left(\frac{-1}{p}\right)  = 1,\\
+\sigma,&\text{if} \left(\frac{-1}{p}\right)  = -1
+\end{cases} =\begin{cases}
 1,&p\equiv1\pmod4,\\
 \sigma,&p\equiv3\pmod4.
 \end{cases}
@@ -470,7 +470,7 @@ Hence, if $n$ is an odd positive integer with prime factorization
 \[\boxed{
 \Theta_{L/K}\left((n)\right) = \Theta_{L/K}\left(\prod_{p\mid n}(p)^{v_p(n)}\right)
 =
-\prod_{p\mid n}\operatorname{Frob}_p^{v_p(n)}
+\prod_{p\mid n}\left(\frac{L/K}{p}\right)^{v_p(n)}
 =
 \begin{cases}
 1,&n\equiv1\pmod4,\\
@@ -494,31 +494,30 @@ $
 \operatorname{Gal}(L/K)=\{1,\sigma\},
 $ and
 $$
-\operatorname{Frob}_P=
+\left(\frac{L/K}{P}\right)=
 \begin{cases}
 \sigma,&P=P_2\text{ or }N(P)\equiv3\pmod4,\\
 1,&\text{otherwise},
 \end{cases}
 $$
 We claim that every nonzero principal integral ideal of $K$ maps to the
-identity under the Artin map. Let
-$$
-\alpha=a+b\sqrt{-5}\in\mathcal O_K,
-\qquad
-\alpha\neq0,
-$$
-and put
+identity under the Artin map, i.e. 
+\[
+\Theta_{L/K}((\alpha))=1.
+\]
+for all
+$
+0 \neq \alpha=a+b\sqrt{-5}\in\mathcal O_K,
+$
+with.
+
+Let
 $$
 n=N((\alpha))
 =|N_{K/\mathbb Q}(\alpha)|
-=a^2+5b^2.
+=a^2+5b^2, \qquad (\alpha)=P_2^{e_2}\prod_{P\neq P_2}P^{e_P}.
 $$
-
-Write
-$$
-(\alpha)=P_2^{e_2}\prod_{P\neq P_2}P^{e_P}.
-$$
-By the Frobenius computation above,
+Then
 $$
 \Theta_{L/K}((\alpha))=\sigma^E,
 \qquad
@@ -591,9 +590,7 @@ Hilbert class field of $K =\mathbb Q(\sqrt{-5})$.
 
 
 \section{Fractional Ideals and the Ideal Class Group}
-To relate the Artin map $\Theta_{L/K}$ to the ideal class group $C_K$, we now give a concrete interpretation of
-the group $I_K(S)$ when $S = \emptyset$, i.e. all ideals $\mathfrak P \lhd \mathcal O_L$ over a prime ideal $P \lhd \mathcal O_K$ are unramified. In such a case, we call $L:K$ an {\bf unramified} extension.
-
+As mentioned in the previous subsection, we would like to get a more natural interpretation of the set $I_K(S)$.
 Recall that in Chapter 6, $C_K$ was defined using equivalence classes of nonzero integral ideals
 $I,J\lhd \mathcal O_K$, where
 \[
@@ -662,14 +659,11 @@ where all but finitely many $n_P$ are zero.
 
 \begin{definition}
 Let 
-$$I_K := \left\{\prod_P P^{n_P}\ \middle|\ n_P\in\mathbb Z,\ n_P=0\text{ for all but finitely many }P\right\}$$
+$$I_K := \left\{\prod_{P\ \text{prime ideal}} P^{n_P}\ \middle|\ n_P\in\mathbb Z,\ n_P=0\text{ for all but finitely many }P\right\}$$
 denote the abelian group of all nonzero fractional ideals of $K$, with multiplication of ideals as the group operation.
 \end{definition}
-Recall the definition of $I_K(S)$. In the case when $L:K$ is unramified, one therefore has
-$$I_K(S) = I_K(\emptyset) = I_K.$$
 
 We next single out the principal fractional ideals.
-
 \begin{definition}
 Let
 \[
@@ -765,7 +759,12 @@ Thus $\Phi$ is injective, and
 %In other words, $I_K(S)$ is precisely the group of fractional ideals whose prime factorization involves no prime in $S$. Thus the domain of the Artin map has acquired its usual concrete interpretation.
 
 \section{The Hilbert Class Field}
-We now consider the first case in class field theory - we construct an unramified field extension $H_K : K$ (Hilbert class field), so that $I_K(S) = I_K$, and the kernel of the Artin map is precisely $P_K$. 
+We now relate the Artin map $$\Theta_{L/K}: I_K(S) \to \mathrm{Gal}(L/K)$$
+with the group $I_K$ of fractional ideals studied in the previous section. To do so, one must choose $L:K$ such that $S = \emptyset$, i.e.
+\begin{center}
+all ideals $\mathfrak P \lhd \mathcal O_L$ over a prime ideal $P \lhd \mathcal O_K$ are unramified. 
+\end{center}
+In such a case, we call $L:K$ an {\bf unramified} extension, and one has $I_K(S) = I_K.$
 
 \begin{theorem}[Hilbert Class Field Theorem]\label{thm-HilbertClassField}
 For every number field $K$, there exists a finite abelian Galois extension
@@ -781,11 +780,11 @@ called the {\bf Hilbert class field} of $K$, with the following properties:
 \(\widetilde{\sigma}:H_K\hookrightarrow\mathbb R
 \) extending $\sigma$;
     \item every finite abelian extension of $K$ satisfying (1) and (2) is contained in $H_K$;
-    \item the Artin map induces an isomorphism
+    \item the Artin map $\Theta_{H_K/K}: I_K \to \mathrm{Gal}(H_K/K)$ has kernel precisely equal to $P_K$, and descends to an isomorphism
     \[
-    C_K\ \cong\ \operatorname{Gal}(H_K/K)\]
-    \[[P]\longmapsto\operatorname{Frob}_P.
-    \]
+    \theta_{H_K/K}:C_K = I_K/P_K\ \to\ \operatorname{Gal}(H_K/K)\]
+    given by \([P]\longmapsto\left(\frac{H_K/K}{P}\right).
+    \)
 \end{enumerate}
 \end{theorem}
 
@@ -793,26 +792,6 @@ We will not prove the Hilbert class field theorem. Its proof is one of the main 
 global class field theory. What matters here is the precise relation between the theorem and
 the quotient $C_K=I_K/P_K$.
 
-\begin{corollary}\label{cor-HilbertKernel}
-For the Hilbert class field,
-\[
-\boxed{\ker\Theta_{H_K/K}=P_K.}
-\]
-Equivalently, a fractional ideal has trivial Artin symbol in $H_K$ if and only if it is
-principal.
-\end{corollary}
-
-\begin{proof}
-The Artin map
-\[
-\Theta_{H_K/K}:I_K\longrightarrow\operatorname{Gal}(H_K/K)
-\]
-induces, by Theorem \ref{thm-HilbertClassField}, an isomorphism
-\[
-\theta_{H_K/K}:I_K/P_K\xrightarrow{\sim}\operatorname{Gal}(H_K/K).
-\]
-Therefore its kernel is exactly $P_K$.
-\end{proof}
 
 \begin{corollary}\label{cor-HilbertDegree}
 The degree of the Hilbert class field is the class number:
@@ -838,19 +817,19 @@ h_K=\text{degree of the maximal everywhere-unramified abelian extension of }K.}
 \]
 
 \begin{corollary}\label{cor-principalSplit}
-Let $P$ be a prime ideal of $\mathcal O_K$. Then
+Let $P \lhd \mathcal O_K$ be a prime ideal of $\mathcal O_K$. Then
 \[
 \boxed{
-P\text{ is principal}
+P \lhd \mathcal O_K\text{ is principal}
 \quad\Longleftrightarrow\quad
-P\text{ splits completely in }H_K.}
+P \lhd \mathcal O_K\text{ splits completely in }H_K.}
 \]
 \end{corollary}
 
 \begin{proof}
-Under the Artin isomorphism,
+Under the Artin isomorphism $\theta_{H_K/K}:C_K \to\operatorname{Gal}(H_K/K)$,
 \[
-[P]\longmapsto\operatorname{Frob}_P.
+[P]\longmapsto\left(\frac{H_K/K}{P}\right).
 \]
 Now
 \[
@@ -862,7 +841,7 @@ while Proposition \ref{prop-orderFrob} gives
 \[
 P\text{ splits completely in }H_K
 \quad\Longleftrightarrow\quad
-\operatorname{Frob}_P=id.
+\left(\frac{H_K/K}{P}\right)=id.
 \]
 The two conditions are therefore equivalent.
 \end{proof}
@@ -904,7 +883,7 @@ More precisely, under the isomorphism $\theta_{L/K}: C_K
 \([P_2]=[(2,1+\sqrt{-5})]
 \)
 satisfies
-$$\theta_{L/K}([P_2]) = \sigma.$$
+$$\theta_{H_K/K}([P_2]) = \sigma.$$
 \end{example}
 
 
@@ -927,10 +906,9 @@ congruence conditions enlarge this picture to arbitrary finite abelian extension
 
 \section{Ray Class Groups}
 
-The Hilbert class field is governed by the quotient $I_K/P_K$. For a ramified abelian
-extension, the example $\mathbb Q(i):\mathbb Q$ above shows that $P_K$ is too large to
-be the kernel of the Artin map. The correction is to keep only those principal ideals which
-admit generators satisfying specified congruence and sign conditions.
+Now we study the Artin map 
+$\Theta_{L/K}: I_K(S) \to \mathrm{Gal}(L/K)$ for a ramified abelian extension $L:K$.
+
 
 \begin{definition}
 A {\bf modulus} of $K$ is a formal product
@@ -939,15 +917,15 @@ A {\bf modulus} of $K$ is a formal product
 \]
 where
 \[
-\mathfrak m_0=\prod_P P^{n_P},
+\mathfrak m_0=\prod_{P\ \text{prime}} P^{n_P},
 \qquad n_P\geq1,
 \]
 is a nonzero integral ideal with only finitely many primes occurring, and
 $\mathfrak m_\infty$ is a product of distinct real places of $K$ (here real place means an embedding $K \hookrightarrow \mathbb{R}$).
 \end{definition}
 
-The finite part $\mathfrak m_0$ records finite primes where ramification is allowed. The
-infinite part $\mathfrak m_\infty$ records real places which are allowed to become complex.
+The finite part $\mathfrak m_0$ records finite primes where ramification is allowed for $L:K$. The
+infinite part $\mathfrak m_\infty$ records real places which are allowed to become complex in $L:K$.
 
 Let
 \[
@@ -1079,17 +1057,15 @@ P_{K,\mathfrak m,1}\subseteq\ker\Theta_{L/K}.
 \]
 Consequently, $\Theta_{L/K}$ factors through the ray class group and gives a surjection
 \[
-C_K(\mathfrak m)\twoheadrightarrow\operatorname{Gal}(L/K).
+\theta_{L/K}:C_K(\mathfrak m)\twoheadrightarrow\operatorname{Gal}(L/K).
 \]
-\[[P] \mapsto \operatorname{Frob}_P.\]
+given by \([P] \mapsto \left(\frac{L/K}{P}\right).\)
 \end{theorem}
 
 Among all moduli $\mathfrak m$ such that the above theorem holds, there is a unique minimal one under divisibility. It is called the {\bf conductor} of $L:K$.
 
 \medskip
-The converse to Artin reciprocity is the existence theorem. It is most useful in the
-following subgroup form.
-
+The converse to Artin reciprocity is the existence theorem. 
 \begin{theorem}[Existence Theorem]\label{thm-ClassFieldExistence}
 Let $\mathfrak m$ be a modulus of $K$, and let $H$ be a subgroup satisfying
 \[
@@ -1098,7 +1074,7 @@ P_{K,\mathfrak m,1}\subseteq H\subseteq I_K(\mathfrak m).
 Then there exists a unique finite abelian extension $L_H:K$ inside a fixed algebraic closure,
 with conductor dividing $\mathfrak m$, for which the Artin map induces an isomorphism
 \[
-\boxed{I_K(\mathfrak m)/H\ \cong\ \operatorname{Gal}(L_H/K).}
+\theta_{L_H/K}:I_K(\mathfrak m)/H\ \xrightarrow{\cong} \operatorname{Gal}(L_H/K).
 \]
 In particular, if one takes
 \[
@@ -1107,12 +1083,9 @@ H=P_{K,\mathfrak m,1}
 then $K_{\mathfrak m}:=L_{P_{K,\mathfrak m,1}}$
 is called the {\bf ray class field}, and one has:
 \[
-C_K(\mathfrak m)\cong\operatorname{Gal}(K_{\mathfrak m}/K).
+\theta_{K_{\mathfrak m}/K}: C_K(\mathfrak m)\xrightarrow{\cong}\operatorname{Gal}(K_{\mathfrak m}/K).
 \]
 \end{theorem}
-
-By fundamental theorem of Galois theory, one also has:
-$$K_{\mathfrak m} \supseteq L_H \supseteq K  \qquad \longleftrightarrow \qquad  \{e\}\subseteq H/P_{K,\mathfrak m,1}\subseteq I_K(\mathfrak m)/P_{K,\mathfrak m,1} = C_K(\mathfrak m)$$
 
 \begin{example} 
 For the trivial modulus $\mathfrak m=1$, the subgroup on the ideal side is
@@ -1126,6 +1099,7 @@ C_K=C_K(1)
 Thus the Hilbert class field theorem is the unramified special case of the general theory.
 \end{example}
 
+
 \begin{example}
 Recall that
 \(C_{\mathbb Q}(m\infty)\cong(\mathbb Z/m\mathbb Z)^* \cong \operatorname{Gal}(\mathbb Q(\zeta_m)/\mathbb Q)
@@ -1138,6 +1112,9 @@ Thus the Artin map on $I_{\mathbb Q}(m\infty)$ has kernel $P_{\mathbb Q,m\infty,
 \boxed{K_{m\infty}=\mathbb Q(\zeta_m).}
 \]
 \end{example}
+
+By fundamental theorem of Galois theory, one also has:
+$$K_{\mathfrak m} \supseteq L_H \supseteq K  \qquad \longleftrightarrow \qquad  \{e\}\subseteq H/P_{K,\mathfrak m,1}\subseteq I_K(\mathfrak m)/P_{K,\mathfrak m,1} = C_K(\mathfrak m)$$
 
 As a consequence, the class-field description over $\mathbb Q$ becomes the following
 classical theorem.
@@ -1188,7 +1165,7 @@ L=\mathbb Q(\sqrt{q^*}).
 \]
 For $p\neq q$, Example \ref{eg-quadraticFrob} gives
 \[
-\operatorname{Frob}_p(\sqrt{q^*})
+\left(\frac{L/\mathbb Q}p\right)(\sqrt{q^*})
 =
 \left(\frac{q^*}{p}\right)\sqrt{q^*}.
 \tag{1}
@@ -1225,17 +1202,15 @@ C_{\mathbb Q}(q\infty)\cong(\mathbb Z/q\mathbb Z)^*
 \longrightarrow
 \operatorname{Gal}(L/\mathbb Q) \cong \{\pm 1\}.
 \]
-Thus the action of $\operatorname{Frob}_p$ on $\sqrt{q^*}$ is given by a
-nontrivial quadratic character of $(\mathbb Z/q\mathbb Z)^*$.
-
-Since $(\mathbb Z/q\mathbb Z)^*$ is cyclic, it has a unique nontrivial
+Thus the action of $\left(\frac{L/\mathbb Q}p\right)$ on $\sqrt{q^*}$ is given by a
+nontrivial quadratic character of $(\mathbb Z/q\mathbb Z)^*$. Since $(\mathbb Z/q\mathbb Z)^*$ is cyclic, it has a unique nontrivial
 quadratic character, namely
 \[
 a\longmapsto\left(\frac aq\right).
 \]
 Therefore
 \[
-\operatorname{Frob}_p(\sqrt{q^*})
+\left(\frac{L/\mathbb Q}p\right)(\sqrt{q^*})
 =
 \left(\frac pq\right)\sqrt{q^*}.
 \tag{2}
